@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: "{{ env_var('REDSHIFT_SCHEMA') }}"
+    description: Raw tables loaded by the Airflow DAGs.
+    tables:
+      - name: raw_bcra_usd
+        description: Official USD/ARS rate from BCRA, one row per business day.
+      - name: raw_eia_brent
+        description: Brent spot price (FOB) from the EIA, one row per business day.
+      - name: raw_production
+        description: Monthly production of Vaca Muerta wells from the Energy Secretariat.

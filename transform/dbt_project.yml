@@ -1,0 +1,17 @@
+name: vaca_muerta
+version: "1.0.0"
+profile: vaca_muerta
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+vars:
+  # 1 cubic meter = 6.2898 oil barrels
+  bbl_per_m3: 6.2898
+
+models:
+  vaca_muerta:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
