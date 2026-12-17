@@ -10,3 +10,8 @@ COPY --chown=airflow:root src /opt/pipeline/src
 # with, so pip never upgrades a library Airflow depends on.
 RUN pip install --no-cache-dir "apache-airflow==${AIRFLOW_VERSION}" /opt/pipeline \
     --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+
+# dbt lives in its own virtual environment so its dependencies never clash
+# with Airflow's. PIP_USER=false because the base image sets it to true.
+RUN python -m venv /home/airflow/dbt-venv \
+    && PIP_USER=false /home/airflow/dbt-venv/bin/pip install --no-cache-dir "dbt-redshift==1.11.2"
