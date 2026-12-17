@@ -10,11 +10,8 @@ from urllib3.util.retry import Retry
 EIA_BASE_URL = "https://api.eia.gov/v2"
 BRENT_SERIES = "RBRTE"
 EXPECTED_UNITS = "$/BBL"
-# (connect, read): the EIA API can take over a minute to answer long ranges.
 REQUEST_TIMEOUT_SECONDS = (10, 120)
 OUTPUT_COLUMNS = ["date", "series", "price_usd"]
-# The EIA gateway answers 502/503/504 now and then. Retrying the single request
-# (waiting 2, 4, 8... seconds) avoids redoing a whole backfill for one blip.
 RETRY_POLICY = Retry(
     total=5,
     backoff_factor=2,

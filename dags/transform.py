@@ -11,8 +11,6 @@ LOCAL_TZ = "America/Argentina/Buenos_Aires"
 DBT_BIN = "/home/airflow/dbt-venv/bin/dbt"
 DBT_PROJECT_DIR = "/opt/airflow/transform"
 
-# dbt reads its credentials from these variables. They are filled from the
-# Airflow "redshift" connection at run time, so the password lives in one place.
 DBT_ENV = {
     "DBT_HOST": "{{ conn.redshift.host }}",
     "DBT_USER": "{{ conn.redshift.login }}",
@@ -25,7 +23,6 @@ DBT_ENV = {
 
 
 @dag(
-    # Runs when both price tables were updated, or when production was.
     schedule=(RAW_BCRA_USD & RAW_EIA_BRENT) | RAW_PRODUCTION,
     start_date=pendulum.datetime(2026, 12, 1, tz=LOCAL_TZ),
     catchup=False,

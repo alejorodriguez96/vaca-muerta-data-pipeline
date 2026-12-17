@@ -76,7 +76,7 @@ def test_replace_date_range_deletes_then_inserts_in_batches(monkeypatch):
 
     sqls = [sql for sql, _ in cursor.statements]
     assert sqls[0].startswith("DELETE FROM raw_x WHERE date BETWEEN")
-    assert len(sqls) == 3  # delete + 2 batches (2 rows and 1 row)
+    assert len(sqls) == 3
     assert conn.committed
 
 

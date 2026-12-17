@@ -11,10 +11,7 @@ from assets import RAW_BCRA_USD, RAW_EIA_BRENT
 
 LOCAL_TZ = "America/Argentina/Buenos_Aires"
 REDSHIFT_CONN_ID = "redshift"
-# EIA publishes about a week late, so every run reloads the last days too
 LOOKBACK_DAYS = 10
-# Long ranges go in chunks: BCRA returns at most 1000 records per request and
-# the EIA API gets slow (timeouts) when asked for many months at once.
 CHUNK_DAYS = {"bcra_usd": 365, "eia_brent": 90}
 OUTLETS = {"bcra_usd": RAW_BCRA_USD, "eia_brent": RAW_EIA_BRENT}
 
@@ -107,8 +104,6 @@ def prices_daily():
         finally:
             conn.close()
 
-    # Tables are created once, before both loads. If each load created them,
-    # the two parallel loads would race on CREATE TABLE in Redshift.
     tables = create_tables()
     for source in ["bcra_usd", "eia_brent"]:
         bronze = extract.override(task_id=f"extract_{source}")(source)

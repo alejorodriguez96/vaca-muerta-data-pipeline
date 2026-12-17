@@ -1,5 +1,3 @@
--- Only days with both prices: BCRA follows Argentine holidays and
--- Brent follows US and UK ones.
 select
     brent.date,
     brent.brent_usd,

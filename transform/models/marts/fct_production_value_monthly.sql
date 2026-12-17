@@ -1,5 +1,3 @@
--- Production is monthly, so it is valued at the monthly average prices.
--- Only months with prices for the whole chain appear.
 with monthly_brent as (
     select
         date_trunc('month', date)::date as month,
