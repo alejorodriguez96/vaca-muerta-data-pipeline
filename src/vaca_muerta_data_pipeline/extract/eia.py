@@ -4,12 +4,27 @@ from typing import Any
 
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 EIA_BASE_URL = "https://api.eia.gov/v2"
 BRENT_SERIES = "RBRTE"
 EXPECTED_UNITS = "$/BBL"
-REQUEST_TIMEOUT_SECONDS = 30
+REQUEST_TIMEOUT_SECONDS = (10, 120)
 OUTPUT_COLUMNS = ["date", "series", "price_usd"]
+RETRY_POLICY = Retry(
+    total=5,
+    backoff_factor=2,
+    status_forcelist=[500, 502, 503, 504],
+    allowed_methods=["GET"],
+)
+
+
+def make_session() -> requests.Session:
+    """Session that retries transient server errors with exponential backoff."""
+    session = requests.Session()
+    session.mount("https://", HTTPAdapter(max_retries=RETRY_POLICY))
+    return session
 
 
 def fetch_brent_prices(start: date, end: date, api_key: str) -> dict[str, Any]:
@@ -47,9 +62,10 @@ def fetch_brent_prices(start: date, end: date, api_key: str) -> dict[str, Any]:
     }
     headers = {"X-Api-Key": api_key}
 
-    response = requests.get(
-        url, params=params, headers=headers, timeout=REQUEST_TIMEOUT_SECONDS
-    )
+    with make_session() as session:
+        response = session.get(
+            url, params=params, headers=headers, timeout=REQUEST_TIMEOUT_SECONDS
+        )
     response.raise_for_status()
 
     return response.json()

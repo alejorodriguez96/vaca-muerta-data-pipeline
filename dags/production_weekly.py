@@ -8,6 +8,7 @@ import pendulum
 from airflow.exceptions import AirflowSkipException
 from airflow.sdk import dag, task
 from airflow.timetables.interval import CronDataIntervalTimetable
+from assets import RAW_PRODUCTION
 
 LOCAL_TZ = "America/Argentina/Buenos_Aires"
 REDSHIFT_CONN_ID = "redshift"
@@ -37,7 +38,7 @@ def production_weekly():
         )
         return {"path": str(path), "published": published}
 
-    @task
+    @task(outlets=[RAW_PRODUCTION])
     def load(bronze: dict) -> None:
         import pandas as pd
         from airflow.providers.amazon.aws.hooks.redshift_sql import RedshiftSQLHook
