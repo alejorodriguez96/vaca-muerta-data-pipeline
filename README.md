@@ -11,8 +11,6 @@ Responde preguntas como:
 
 Por ejemplo: en octubre de 2026, YPF produjo en Vaca Muerta unos 11,1 millones de barriles de petróleo, que a precio Brent promedio del mes valían unos 1.375 millones de dólares.
 
-**Video de la demo:** [link al video](PEGAR_LINK_AL_VIDEO)
-
 ## Fuentes de datos
 
 | Fuente | Qué trae | Frecuencia | Cómo se pide |
