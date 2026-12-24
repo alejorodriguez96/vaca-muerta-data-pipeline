@@ -1,0 +1,12 @@
+vaca_muerta:
+  target: prod
+  outputs:
+    prod:
+      type: redshift
+      host: "{{ env_var('DBT_HOST') }}"
+      port: 5439
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: "{{ env_var('DBT_DBNAME') }}"
+      schema: "{{ env_var('REDSHIFT_SCHEMA') }}"
+      threads: 4

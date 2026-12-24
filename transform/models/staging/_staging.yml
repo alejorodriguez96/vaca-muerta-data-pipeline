@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_bcra_usd
+    description: Official dollar rate in pesos per business day.
+    columns:
+      - name: date
+        data_tests: [unique, not_null]
+      - name: usd_ars
+        data_tests: [not_null]
+
+  - name: stg_eia_brent
+    description: Brent price in US dollars per barrel per business day.
+    columns:
+      - name: date
+        data_tests: [unique, not_null]
+      - name: brent_usd
+        data_tests: [not_null]
+
+  - name: stg_production
+    description: Monthly production per Vaca Muerta well, with oil converted to barrels.
+    columns:
+      - name: production_month
+        data_tests: [not_null]
+      - name: well_id
+        data_tests: [not_null]
